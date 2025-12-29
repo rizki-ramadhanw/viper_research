@@ -7,11 +7,18 @@
 
 import SwiftUI
 
+var appLaunchStartTime : CFAbsoluteTime = 0
+
 @main
 struct viper_researchApp: App {
+    
+    init() {
+        appLaunchStartTime = CFAbsoluteTimeGetCurrent()
+    }
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TaskRouter.createModule()
         }
     }
 }
